@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#08070a"/>
+<title>入戏</title>
+<link rel="stylesheet" href="styles.css?v=2"/>
+</head>
+<body>
+<div id="app">
+  <!-- 电影胶片质感层：颗粒 + 暗角 + 宽幅黑边 -->
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="cine-bar top"></div>
+  <div class="cine-bar bottom"></div>
+
+  <!-- 贯穿全程的轻旁白（不署名、淡入淡出） -->
+  <div id="narration" class="narration"></div>
+
+  <!-- ============ 落地页 ============ -->
+  <section id="s-landing" class="screen">
+    <div class="landing-inner">
+      <div class="film-mark">A FILM BY YOU</div>
+      <h1 class="logo">入 戏</h1>
+      <div class="logo-sub">ENTER · THE · ROLE</div>
+      <p id="landing-narr" class="landing-narr"></p>
+      <div class="landing-btns">
+        <button id="btn-create" class="btn">推门进入</button>
+        <button id="btn-invited" class="btn ghost">我是被邀请的</button>
+      </div>
+      <div id="landing-codex" class="text-link">世界群像</div>
+    </div>
+  </section>
+
+  <!-- ============ 穿门关卡（两段共用） ============ -->
+  <section id="s-gates" class="screen">
+    <div class="gate-top">
+      <div class="gate-stage" id="gate-stage">第一幕 · 分流</div>
+      <div class="progress-track"><div id="gate-progress-bar" class="progress-bar"></div></div>
+      <div id="gate-label" class="gate-label">1 / 5</div>
+    </div>
+
+    <div id="gate-narr" class="gate-narr"></div>
+
+    <div class="scene-card">
+      <div id="scene-txt" class="scene-txt"></div>
+    </div>
+
+    <div id="doors-area" class="doors">
+      <div id="door-left" class="door left-d">
+        <div class="door-glow"></div><div class="door-seam"></div>
+        <div class="door-arrow">‹</div>
+        <div class="door-body">
+          <div class="door-label"></div>
+          <div class="door-hint"></div>
+        </div>
+      </div>
+      <div id="door-right" class="door right-d">
+        <div class="door-glow"></div><div class="door-seam"></div>
+        <div class="door-arrow">›</div>
+        <div class="door-body">
+          <div class="door-label"></div>
+          <div class="door-hint"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gate-foot">
+      <div id="back-step" class="back-step">‹ 走错门了</div>
+      <div class="swipe-tip"><span class="pulse">左右滑动穿门 · 或轻点一扇门</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 分流揭示（进入哪个世界） ============ -->
+  <section id="s-reveal" class="screen">
+    <div class="reveal-inner">
+      <div id="reveal-narr" class="reveal-narr">你要去的世界，正在显现……</div>
+      <div id="reveal-world" class="reveal-world"></div>
+      <div id="reveal-label" class="reveal-label"></div>
+      <div id="reveal-lore" class="reveal-lore"></div>
+      <button id="btn-enter-world" class="btn">推门，入世</button>
+    </div>
+  </section>
+
+  <!-- ============ 输入名字 ============ -->
+  <section id="s-name" class="screen">
+    <div class="name-inner">
+      <div id="name-narr" class="form-narr"></div>
+      <input id="name-input" class="name-input" type="text" maxlength="8" placeholder="在这个世界，你叫……" autocomplete="off"/>
+      <div class="name-tip">留空也可，世界会替你取一个名字</div>
+      <button id="btn-name-next" class="btn">就叫这个名字</button>
+    </div>
+  </section>
+
+  <!-- ============ 上传照片 ============ -->
+  <section id="s-photo" class="screen">
+    <div class="photo-inner">
+      <div id="photo-narr" class="form-narr"></div>
+      <div id="photo-box" class="photo-box">
+        <div class="photo-ico">＋</div>
+        <div class="photo-hint">轻点上传一张自拍</div>
+      </div>
+      <input id="photo-input" type="file" accept="image/*" style="display:none"/>
+      <p class="privacy">照片仅用于<b>本地</b>生成你的角色立绘，<b>即用即弃、不上传、不留存</b>。</p>
+      <button id="btn-photo-next" class="btn">铸造我的角色</button>
+      <div id="btn-photo-skip" class="text-link">没有照片，直接生成</div>
+    </div>
+  </section>
+
+  <!-- ============ 铸造加载页 ============ -->
+  <section id="s-forge" class="screen">
+    <div class="forge-inner">
+      <div class="forge-stage">
+        <div id="forge-silhouette" class="forge-silhouette"></div>
+        <div id="forge-sparks" class="forge-sparks"></div>
+      </div>
+      <div id="forge-lines" class="forge-lines"></div>
+      <div id="forge-fragment" class="forge-fragment"></div>
+    </div>
+  </section>
+
+  <!-- ============ 结果页：复古报纸角色卡 ============ -->
+  <section id="s-result" class="screen">
+    <div class="result-scroll">
+      <div id="newspaper" class="newspaper">
+        <!-- 报头 -->
+        <div class="np-masthead">
+          <div class="np-edge left"></div>
+          <div id="np-title" class="np-title"></div>
+          <div class="np-edge right"></div>
+        </div>
+        <div id="np-sub" class="np-sub"></div>
+        <div class="np-rule"></div>
+
+        <!-- 大标题 -->
+        <div id="np-headline" class="np-headline"></div>
+        <div id="np-role" class="np-role"></div>
+
+        <!-- 照片 + 小传两栏 -->
+        <div class="np-body">
+          <div id="np-photo" class="np-photo"></div>
+          <div class="np-col">
+            <div class="np-col-h">— 人物小传 —</div>
+            <div id="np-bio" class="np-bio"></div>
+            <div id="np-tags" class="np-tags"></div>
+          </div>
+        </div>
+
+        <div class="np-rule thin"></div>
+        <div id="np-entrance" class="np-entrance"></div>
+
+        <!-- 小说式长文连载（随世界/角色不同）-->
+        <div class="np-rule"></div>
+        <div class="np-serial-h">— 本 世 界 连 载 · 节 选 —</div>
+        <div id="np-serial" class="np-serial"></div>
+        <div class="np-serial-more">（未完 · 待续 · 去元宝续写这个世界的故事）</div>
+
+        <div class="np-footer">入戏 · 号外 · 凭门而生</div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <div class="row2">
+        <button id="btn-save" class="btn">保存号外</button>
+        <button id="btn-invite" class="btn ghost">邀好友入世</button>
+      </div>
+      <button id="btn-yuanbao" class="btn block yuanbao-btn">去元宝续写这个世界的故事</button>
+      <div class="row2">
+        <button id="btn-gallery" class="btn ghost">世界群像</button>
+        <button id="replay-link" class="btn ghost">↺ 重新入戏</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 世界群像页 ============ -->
+  <section id="s-gallery" class="screen">
+    <div class="gallery-top">
+      <div id="gallery-back" class="back-step">‹ 返回</div>
+      <div id="gallery-title" class="gallery-title">世界群像</div>
+      <div id="gallery-count" class="gate-label">0 人</div>
+    </div>
+    <div id="gallery-world" class="gallery-world"></div>
+    <p class="gallery-sub">同处一个世界的人，各自由穿门答出自己的角色</p>
+    <div id="gallery-grid" class="gallery-grid"></div>
+    <button id="gallery-invite" class="btn block" style="margin-top:14px;">邀请更多人加入这个世界</button>
+  </section>
+
+  <div id="flash"></div>
+  <div id="toast"></div>
+</div>
+
+<script src="html2canvas.min.js"></script>
+<script src="data.js?v=2"></script>
+<script src="figures.js?v=2"></script>
+<script src="engine.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
